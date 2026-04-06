@@ -1,0 +1,31 @@
+# =============================================================
+# SimCore Coreset Selection - 設定檔
+# =============================================================
+
+# 下游任務資料集（ImageNet 格式：root/class_name/image.jpg）
+downstream_datasets:
+  - name: "downstream_task_1"
+    path: "test_data/downstream/downstream_task_1"
+  - name: "downstream_task_2"
+    path: "test_data/downstream/downstream_task_2"
+
+# Pretraining 資料集（所有圖片在同一個資料夾下）
+pretraining_dataset:
+  path: "test_data/pretraining"
+
+# DINOv2 Embedding 提取設定
+embedding:
+  model_name: "facebook/dinov2-large"
+  batch_size: 64
+  device: "cpu"  # 若 PyTorch 支援你的 GPU，可改為 "cuda"
+
+# K-means 聚類設定
+kmeans:
+  n_clusters: 1000
+
+# Coreset Selection 設定
+coreset:
+  tau: 0.5  # 子集比例（0 < tau <= 1）
+
+# 輸出根目錄
+output_dir: "outputs"
